@@ -292,14 +292,19 @@ for channel_name, videos in videos_by_channel.items():
         f'style="--category-color: {category_style["accent"]}; '
         f'--category-background: {category_style["background"]};">'
         '<summary>'
-        '<span class="channel-heading">'
+        
+        '<div class="channel-top">'
         f'<span class="channel-name">📺 '
         f'{escape(channel_name)}</span>'
+        '</div>'
+        
+        '<div class="channel-bottom">'
         f'<span class="category-badge">{escape(category)}</span>'
-        '</span>'
         f'<span class="video-count">'
         f'{nombre} {mot_video}, dont 0 vues'
         '</span>'
+        '</div>'
+
         '</summary>'
         '<div class="videos">'
         f'{videos_html}'
@@ -407,40 +412,71 @@ html = f"""<!DOCTYPE html>
                 0 2px 7px rgba(0, 0, 0, 0.08);
         }}
 
-        .channel summary {{
-            cursor: pointer;
-            list-style: none;
-            padding: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-weight: 600;
-            user-select: none;
+       .channel summary {{
+           cursor: pointer;
+           list-style: none;
+           padding: 15px 18px;
+           display: flex;
+           flex-direction: column;
+           align-items: stretch;
+           gap: 12px;
+           font-weight: 600;
+           user-select: none;
         }}
-
+        
         .channel summary::-webkit-details-marker {{
             display: none;
         }}
-
+        
         .channel summary::after {{
             content: "›";
+            position: absolute;
+            right: 18px;
+            top: 13px;
             font-size: 25px;
             color: #9ca3af;
             transition: transform 0.2s;
+        }}
+
+        .channel {{
+            position: relative;
         }}
 
         .channel[open] summary::after {{
             transform: rotate(90deg);
         }}
 
+        .channel-top {{
+            padding-right: 20px;
+        }}
+
         .channel-name {{
             font-size: 17px;
+            line-height: 1.4;
+        }}
+
+        .channel-bottom {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }}
+
+        .category-badge {{
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--category-background, #F3F4F6);
+            color: var(--category-color, #6B7280);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
         }}
 
         .video-count {{
             color: #6b7280;
-            font-size: 14px;
+            font-size: 13px;
             white-space: nowrap;
         }}
 
@@ -518,35 +554,6 @@ html = f"""<!DOCTYPE html>
         
         .video.watched {{
             background: #f9fafb;
-        }}
-
-        .channel {{
-            background: white;
-            border-left: 5px solid var(--category-color, #9ca3af);
-            border-radius: 13px;
-            margin-bottom: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
-        }}
-        
-        .channel-heading {{
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 9px;
-            min-width: 0;
-        }}
-        
-        .category-badge {{
-            display: inline-block;
-            padding: 4px 9px;
-            border-radius: 999px;
-            background: var(--category-background, #F3F4F6);
-            color: var(--category-color, #6B7280);
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1.2;
-            white-space: nowrap;
         }}
 
     </style>
