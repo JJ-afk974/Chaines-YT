@@ -404,7 +404,9 @@ html = f"""<!DOCTYPE html>
         }}
 
         .channel {{
+            position: relative;
             background: white;
+            border-left: 5px solid var(--category-color, #9ca3af);
             border-radius: 13px;
             margin-bottom: 10px;
             overflow: hidden;
