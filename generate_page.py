@@ -1,8 +1,9 @@
 import requests
-import yt_dlp
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html import escape
+import os
+import re
 
 
 # ============================================================
@@ -106,22 +107,62 @@ date_limite = (
 # RÉCUPÉRATION DE LA DURÉE DES VIDÉOS
 # ============================================================
 
-ydl = yt_dlp.YoutubeDL({
-    "quiet": True,
-    "no_warnings": True,
-    "skip_download": True,
-})
+YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY")
+
 
 def get_video_duration(video_id):
-    try:
-        info = ydl.extract_info(
-            f"https://www.youtube.com/watch?v={video_id}",
-            download=False
-        )
-        return info.get("duration")
-    except Exception as e:
-        print(f"Durée indisponible pour {video_id} : {e}")
+    if not YOUTUBE_API_KEY:
+        print("Clé API YouTube manquante.")
         return None
+
+    try:
+        response = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={
+                "part": "contentDetails",
+                "id": video_id,
+                "key": YOUTUBE_API_KEY
+            },
+            timeout=20
+        )
+
+        response.raise_for_status()
+        items = response.json().get("items", [])
+
+        if not items:
+            return None
+
+        duration = items[0]["contentDetails"]["duration"]
+
+        match = re.fullmatch(
+            r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?",
+            duration
+        )
+
+        if not match:
+            return None
+
+        hours = int(match.group(1) or 0)
+        minutes = int(match.group(2) or 0)
+        seconds = float(match.group(3) or 0)
+
+        return int(hours * 3600 + minutes * 60 + seconds)
+
+    except Exception as e:
+        print(f"Erreur durée {video_id} : {e}")
+        return None
+
+
+def format_duration(seconds):
+    if seconds is None:
+        return "Durée indisponible"
+
+    minutes, secondes = divmod(int(seconds), 60)
+    heures, minutes = divmod(minutes, 60)
+
+    if heures:
+        return f"{heures}:{minutes:02d}:{secondes:02d}"
+
 
 # ============================================================
 # RÉCUPÉRATION DES VIDÉOS
