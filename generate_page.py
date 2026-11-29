@@ -62,23 +62,23 @@ CHANNEL_CATEGORIES = {
 
 CATEGORY_COLORS = {
     "Culture": {
-        "accent": "#3B82F6",
+        "accent": "#B8336A",
         "background": "#EFF6FF",
     },
     "Société": {
-        "accent": "#A855F7",
+        "accent": "#726DA8",
         "background": "#FAF5FF",
     },
     "Cinéma": {
-        "accent": "#F59E0B",
+        "accent": "#7D8CC4",
         "background": "#FFFBEB",
     },
     "Sciences": {
-        "accent": "#16A34A",
+        "accent": "#A0D2DB",
         "background": "#F0FDF4",
     },
       "Narration": {
-        "accent": "#A855F7",
+        "accent": "#C490D1",
         "background": "#FAF5FF",
     },
 }
