@@ -87,7 +87,7 @@ CATEGORY_COLORS = {
 # PARAMÈTRES
 # ============================================================
 
-DAYS = 7
+DAYS = 14
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0"
