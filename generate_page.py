@@ -152,7 +152,6 @@ def get_video_duration(video_id):
         print(f"Erreur durée {video_id} : {e}")
         return None
 
-
 def format_duration(seconds):
     if seconds is None:
         return "Durée indisponible"
@@ -162,6 +161,8 @@ def format_duration(seconds):
 
     if heures:
         return f"{heures}:{minutes:02d}:{secondes:02d}"
+
+    return f"{minutes}:{secondes:02d}"
 
 
 # ============================================================
