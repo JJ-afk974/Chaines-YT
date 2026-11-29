@@ -29,7 +29,8 @@ jobs:
       - name: Installer les dépendances
         run: |
           pip install -r requirements.txt
-
+          pip install requests yt-dlp
+        
       - name: Générer la page
         run: |
           python generate_page.py
