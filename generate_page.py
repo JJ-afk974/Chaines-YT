@@ -1,4 +1,5 @@
 import requests
+import yt_dlp
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html import escape
@@ -101,6 +102,26 @@ date_limite = (
     - timedelta(days=DAYS)
 )
 
+# ============================================================
+# RÉCUPÉRATION DE LA DURÉE DES VIDÉOS
+# ============================================================
+
+ydl = yt_dlp.YoutubeDL({
+    "quiet": True,
+    "no_warnings": True,
+    "skip_download": True,
+})
+
+def get_video_duration(video_id):
+    try:
+        info = ydl.extract_info(
+            f"https://www.youtube.com/watch?v={video_id}",
+            download=False
+        )
+        return info.get("duration")
+    except Exception as e:
+        print(f"Durée indisponible pour {video_id} : {e}")
+        return None
 
 # ============================================================
 # RÉCUPÉRATION DES VIDÉOS
@@ -198,6 +219,15 @@ for channel_name, channel_id in CHANNELS.items():
             continue
 
         # ----------------------------------------------------
+        # FILTRE : VIDÉOS DE MOINS DE 8 MINUTES
+        # ----------------------------------------------------
+
+        duration_seconds = get_video_duration(video_id)
+
+        if duration_seconds is not None and duration_seconds < 480:
+            continue
+
+        # ----------------------------------------------------
         # AJOUT DE LA VIDÉO
         # ----------------------------------------------------
 
@@ -205,6 +235,7 @@ for channel_name, channel_id in CHANNELS.items():
             "id": video_id,
             "title": title,
             "date": date_video,
+            "duration": format_duration(duration_seconds),
             "link": (
                 "https://www.youtube.com/watch?v="
                 + video_id
@@ -256,6 +287,9 @@ for channel_name, videos in videos_by_channel.items():
             '</div>'
             f'<div class="video-date">'
             f'📅 {date_formatted}'
+            '</div>'
+            f'<div class="video-duration">'
+            f'⏱️ {video["duration"]}'
             '</div>'
             f'<a class="youtube-button" '
             f'href="{escape(video["link"])}" '
@@ -507,6 +541,13 @@ html = f"""<!DOCTYPE html>
             font-size: 13px;
             margin-bottom: 12px;
         }}
+
+        .video-duration {{
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }}
+
 
         .youtube-button {{
             display: block;
