@@ -20,6 +20,10 @@ CHANNELS = {
     "2 Hommes en colère": "UCuNMutA469n7rDCEQYp7kcg",
     "Le Tropeur": "UCrpqKTyAxJWSpwmA_BfWTjw",
     "Durendal1": "UCcliHNE38fJ4n4gYYB0TCQw",
+    
+    "EGO": "UCxH16958KSxT4Z9yL_9JYtw",
+    "Esquive la Boule de Feu": "UCYPwq5uafGQrr4PW8GQRxew",
+    "The Great Review": "UC2ruguOcwnVR2_4DtiGnmLg",
 
     "Science Etonnante": "UCaNlbnghtwlsGF-KzAFThqA",
     "Science4All": "UC0NCbj8CxzeCGIF6sODJ-7A",
@@ -27,6 +31,55 @@ CHANNELS = {
     "Dwarkesh Patel": "UCXl4i9dYBrFOabk0xGmbkRA",
 }
 
+# ============================================================
+# CATÉGORIES ET CODE COULEUR
+# ============================================================
+
+CHANNEL_CATEGORIES = {
+    "France Culture": "Culture",
+    "LIMIT": "Culture",
+    "Green Letter Club": "Culture",
+    "Chercheur.es": "Culture",
+
+    "Les couilles sur la table": "Société",
+    "Dany Caligula": "Société",
+
+    "2 Hommes en colère": "Cinéma",
+    "Le Tropeur": "Cinéma",
+    "Durendal1": "Cinéma",
+
+    "Science Etonnante": "Sciences",
+    "Science4All": "Sciences",
+    "Monsieur Phi": "Sciences",
+    "Dwarkesh Patel": "Sciences",
+
+    "EGO": "Narration",
+    "Esquive la Boule de Feu": "Narration",
+    "The Great Review": "Narration",
+}
+
+CATEGORY_COLORS = {
+    "Culture": {
+        "accent": "#3B82F6",
+        "background": "#EFF6FF",
+    },
+    "Société": {
+        "accent": "#A855F7",
+        "background": "#FAF5FF",
+    },
+    "Cinéma": {
+        "accent": "#F59E0B",
+        "background": "#FFFBEB",
+    },
+    "Sciences": {
+        "accent": "#16A34A",
+        "background": "#F0FDF4",
+    },
+      "Narration": {
+        "accent": "#A855F7",
+        "background": "#FAF5FF",
+    },
+}
 
 # ============================================================
 # PARAMÈTRES
@@ -217,6 +270,13 @@ for channel_name, videos in videos_by_channel.items():
 
     mot_video = "vidéo" if nombre == 1 else "vidéos"
 
+    category = CHANNEL_CATEGORIES.get(channel_name, "Autres")
+    
+    category_style = CATEGORY_COLORS.get(
+        category,
+        {"accent": "#6B7280", "background": "#F3F4F6"}
+    )
+
     # Message si aucune vidéo
     if nombre == 0:
         videos_html = (
@@ -228,10 +288,15 @@ for channel_name, videos in videos_by_channel.items():
         )
 
     channels_html += (
-        '<details class="channel">'
+        '<details class="channel" '
+        f'style="--category-color: {category_style["accent"]}; '
+        f'--category-background: {category_style["background"]};">'
         '<summary>'
+        '<span class="channel-heading">'
         f'<span class="channel-name">📺 '
         f'{escape(channel_name)}</span>'
+        f'<span class="category-badge">{escape(category)}</span>'
+        '</span>'
         f'<span class="video-count">'
         f'{nombre} {mot_video}, dont 0 vues'
         '</span>'
@@ -453,6 +518,35 @@ html = f"""<!DOCTYPE html>
         
         .video.watched {{
             background: #f9fafb;
+        }}
+
+        .channel {{
+            background: white;
+            border-left: 5px solid var(--category-color, #9ca3af);
+            border-radius: 13px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+        }}
+        
+        .channel-heading {{
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            min-width: 0;
+        }}
+        
+        .category-badge {{
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--category-background, #F3F4F6);
+            color: var(--category-color, #6B7280);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
         }}
 
     </style>
