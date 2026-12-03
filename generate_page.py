@@ -321,7 +321,7 @@ for channel_name, videos in videos_by_channel.items():
             '<label class="watched-label">'
             f'<input type="checkbox" '
             f'class="watched-checkbox" '
-            f'data-video-id="{escape(video["id"])}">'
+            f'data-video-id="{escape(video["id"])}" '
             f'data-published-at="{int(video["date"].timestamp() * 1000)}">'
             '<span>Déjà regardée</span>'
             '</label>'
@@ -373,7 +373,7 @@ for channel_name, videos in videos_by_channel.items():
         '<div class="channel-top">'
         f'<span class="channel-name">📺 '
         f'{escape(channel_name)}</span>'
-        '<span class="notification-dot" hidden'
+        '<span class="notification-dot" hidden '
         'aria-label="Nouvelle vidéo à regarder"></span>'
         '</div>'
         
