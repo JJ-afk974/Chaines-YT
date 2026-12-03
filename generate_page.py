@@ -322,6 +322,7 @@ for channel_name, videos in videos_by_channel.items():
             f'<input type="checkbox" '
             f'class="watched-checkbox" '
             f'data-video-id="{escape(video["id"])}">'
+            f'data-published-at="{int(video["date"].timestamp() * 1000)}">'
             '<span>Déjà regardée</span>'
             '</label>'
             f'<div class="video-title">'
@@ -372,6 +373,8 @@ for channel_name, videos in videos_by_channel.items():
         '<div class="channel-top">'
         f'<span class="channel-name">📺 '
         f'{escape(channel_name)}</span>'
+        '<span class="notification-dot" hidden'
+        'aria-label="Nouvelle vidéo à regarder"></span>'
         '</div>'
         
         '<div class="channel-bottom">'
@@ -641,6 +644,21 @@ html = f"""<!DOCTYPE html>
             background: #f9fafb;
         }}
 
+        .notification-dot {{
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            margin-left: 8px;
+            vertical-align: middle;
+            border-radius: 50%;
+            background: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }}
+        
+        .notification-dot[hidden] {{
+            display: none;
+        }}
+
     </style>
 
 </head>
@@ -700,6 +718,27 @@ document.addEventListener("DOMContentLoaded", function() {{
         }}
     }}
 
+    function updateChannelNotification(channelElement) {{
+        const cutoff = Date.now() - 12 * 60 * 60 * 1000;
+        const hasNewUnwatchedVideo = Array.from(
+            channelElement.querySelectorAll(".watched-checkbox")
+            ).some(function(checkbox) {{
+                const publishedAt = Number(
+                checkbox.dataset.publishedAt
+                );
+                return !checkbox.checked &&
+                    publishedAt >= cutoff &&
+                    publishedAt <= Date.now();
+            }}
+        );
+        const notificationDot = channelElement.querySelector(
+            ".notification-dot"
+        );
+        if (notificationDot) {{
+            notificationDot.hidden = !hasNewUnwatchedVideo;
+        }}
+    }}
+
     const checkboxes = document.querySelectorAll(
         ".watched-checkbox"
     );
@@ -740,17 +779,18 @@ document.addEventListener("DOMContentLoaded", function() {{
                 STORAGE_KEY,
                 JSON.stringify(watchedVideos)
             );
-            updateChannelCount(
-                videoElement.closest(".channel")
-            );
+            const channelElement = videoElement.closest(".channel");
+            updateChannelCount(channelElement);
+            updateChannelNotification(channelElement);
 
         }});
 
     }});
 
-    document.querySelectorAll(".channel").forEach(
-        updateChannelCount
-    );
+    document.querySelectorAll(".channel").forEach(function(channelElement) {{
+        updateChannelCount(channelElement);
+        updateChannelNotification(channelElement);
+    }});
 
 }});
 
