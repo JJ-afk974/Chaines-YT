@@ -246,20 +246,78 @@
             background: #17212f;
         }
         
-        body.dark-mode .video.watched .video-title {
-            opacity: 0.4;
+        /* BOUTON MODE NUIT */
+        .theme-toggle {
+            margin-top: 16px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
         }
         
-        body.dark-mode .empty {
-            background: #1f2937;
-            color: #9ca3af;
+        /* MODE NUIT - PAGE */
+        body.dark-mode {
+            background-color: #111827 !important;
+            color: #f3f4f6 !important;
         }
+        
+        /* EN-TÊTE */
+        body.dark-mode header {
+            background-color: #030712 !important;
+        }
+        
+        /* BOÎTES DES CHAÎNES */
+        body.dark-mode .channel {
+            background-color: #1f2937 !important;
+            border-color: var(--category-color, #6b7280);
+        }
+        
+        /* TITRES DES CHAÎNES */
+        body.dark-mode .channel-name {
+            color: #f9fafb !important;
+        }
+        
+        /* ZONE DES VIDÉOS */
+        body.dark-mode .videos {
+            background-color: #1f2937 !important;
+            border-top-color: #374151;
+        }
+        
+        body.dark-mode .video {
+            background-color: #1f2937 !important;
+            border-bottom-color: #374151;
+        }
+        
+        /* TEXTES */
+        body.dark-mode .video-title {
+            color: #f3f4f6 !important;
+        }
+        
+        body.dark-mode .video-date,
+        body.dark-mode .video-duration,
+        body.dark-mode .video-count,
+        body.dark-mode .watched-label,
         
         body.dark-mode .summary {
-            color: #9ca3af;
+            color: #9ca3af !important;
         }
         
-        /* Conservation des couleurs des catégories */
+        /* VIDÉOS REGARDÉES */
+        body.dark-mode .video.watched {
+            background-color: #17212f !important;
+        }
+        
+        /* MESSAGE AUCUNE VIDÉO */
+        body.dark-mode .empty {
+            background-color: #1f2937 !important;
+            color: #9ca3af !important;
+        }
+        
+        /* BADGES CATÉGORIES */
         body.dark-mode .category-badge {
             filter: brightness(0.85);
         }
@@ -298,15 +356,22 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const STORAGE_KEY = "youtube_videos_watched";
     
+    // =================================
     // GESTION DU MODE NUIT
+    // =================================
+    
     const THEME_KEY = "youtube_theme";
     const themeButton = document.getElementById("theme-toggle");
     let darkMode = localStorage.getItem(THEME_KEY) === "dark";
+    
     function updateTheme() {
-        document.body.classList.toggle("dark-mode", darkMode);
-        themeButton.textContent = darkMode
-            ? "☀️ Mode jour"
-            : "🌙 Mode nuit";
+        if (darkMode) {
+            document.body.classList.add("dark-mode");
+            themeButton.textContent = "☀️ Mode jour";
+        } else {
+            document.body.classList.remove("dark-mode");
+            themeButton.textContent = "🌙 Mode nuit";
+        }
     }
     updateTheme();
     themeButton.addEventListener("click", function() {
