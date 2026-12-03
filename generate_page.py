@@ -659,6 +659,28 @@ html = f"""<!DOCTYPE html>
             display: none;
         }}
 
+        body.dark-mode .video.watched {{
+            background: #17212f;
+        }}
+        
+        body.dark-mode .video.watched .video-title {{
+            opacity: 0.4;
+        }}
+        
+        body.dark-mode .empty {{
+            background: #1f2937;
+            color: #9ca3af;
+        }}
+        
+        body.dark-mode .summary {{
+            color: #9ca3af;
+        }}
+        
+        /* Conservation des couleurs des catégories */
+        body.dark-mode .category-badge {{
+            filter: brightness(0.85);
+        }}
+        
     </style>
 
 </head>
@@ -667,11 +689,13 @@ html = f"""<!DOCTYPE html>
 
 <header>
 
-    <h1>📺 Mes vidéos YouTube</h1>
+    <h1>YouTube</h1>
 
-    <p>
-        Vidéos publiées durant les 7 derniers jours
-    </p>
+    <p>Vidéos publiées durant les 14 derniers jours</p>
+
+    <button id="theme-toggle" class="theme-toggle">
+        🌙 Mode nuit
+    </button>
 
 </header>
 
@@ -690,6 +714,26 @@ html = f"""<!DOCTYPE html>
 document.addEventListener("DOMContentLoaded", function() {{
 
     const STORAGE_KEY = "youtube_videos_watched";
+    
+    // GESTION DU MODE NUIT
+    const THEME_KEY = "youtube_theme";
+    const themeButton = document.getElementById("theme-toggle");
+    let darkMode = localStorage.getItem(THEME_KEY) === "dark";
+    function updateTheme() {{
+        document.body.classList.toggle("dark-mode", darkMode);
+        themeButton.textContent = darkMode
+            ? "☀️ Mode jour"
+            : "🌙 Mode nuit";
+    }}
+    updateTheme();
+    themeButton.addEventListener("click", function() {{
+        darkMode = !darkMode;
+        localStorage.setItem(
+            THEME_KEY,
+            darkMode ? "dark" : "light"
+        );
+        updateTheme();
+    }});
 
     let watchedVideos = JSON.parse(
         localStorage.getItem(STORAGE_KEY) || "[]"
