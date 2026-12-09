@@ -364,7 +364,7 @@ for channel_name, videos in videos_by_channel.items():
     if nombre == 0:
         channel_url = (
             "https://www.youtube.com/channel/"
-            + channel_id
+            + CHANNELS[channel_name]
         )
 
         videos_html = (
