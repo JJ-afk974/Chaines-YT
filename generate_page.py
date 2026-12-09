@@ -362,11 +362,22 @@ for channel_name, videos in videos_by_channel.items():
 
     # Message si aucune vidéo
     if nombre == 0:
+        channel_url = (
+            "https://www.youtube.com/channel/"
+            + channel_id
+        )
+
         videos_html = (
             '<div class="video">'
             '<div class="video-date">'
             'Aucune vidéo publiée durant les 7 derniers jours.'
             '</div>'
+            '<a class="youtube-button" '
+            f'href="{escape(channel_url)}" '
+            'target="_blank" '
+            'rel="noopener noreferrer">'
+            '📺 Voir la chaîne sur YouTube'
+            '</a>'
             '</div>'
         )
 
@@ -743,6 +754,10 @@ html = f"""<!DOCTYPE html>
         /* BADGES CATÉGORIES */
         body.dark-mode .category-badge {{
             filter: brightness(0.85);
+        }}
+
+        .video .youtube-button {{
+            margin-top: 12px;
         }}
         
     </style>
