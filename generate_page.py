@@ -18,6 +18,7 @@ CHANNELS = {
 
     "Les couilles sur la table": "UCmsEKbOV5Drze1NdtQcsSNg",
     "Dany Caligula": "UCxJka_qnTVquoIL-PQV5POg",
+    "Philoxime": "UCdKTlsmvczkdvGjiLinQwmw",
 
     "2 Hommes en colère": "UCuNMutA469n7rDCEQYp7kcg",
     "Le Tropeur": "UCrpqKTyAxJWSpwmA_BfWTjw",
@@ -47,6 +48,7 @@ CHANNEL_CATEGORIES = {
 
     "Les couilles sur la table": "Société",
     "Dany Caligula": "Société",
+    "Philoxime": "Société",
 
     "2 Hommes en colère": "Cinéma",
     "Le Tropeur": "Cinéma",
