@@ -22,10 +22,12 @@ CHANNELS = {
     "2 Hommes en colère": "UCuNMutA469n7rDCEQYp7kcg",
     "Le Tropeur": "UCrpqKTyAxJWSpwmA_BfWTjw",
     "Durendal1": "UCcliHNE38fJ4n4gYYB0TCQw",
+    "PafLeMeilleur": "UC1seliweD764wVDgYKLpP9Q",
     
     "EGO": "UCxH16958KSxT4Z9yL_9JYtw",
     "Esquive la Boule de Feu": "UCYPwq5uafGQrr4PW8GQRxew",
     "The Great Review": "UC2ruguOcwnVR2_4DtiGnmLg",
+    "ZephRamo": "UCoVUFQORK6E25oBapv7NV9w",
 
     "Science Etonnante": "UCaNlbnghtwlsGF-KzAFThqA",
     "Science4All": "UC0NCbj8CxzeCGIF6sODJ-7A",
@@ -49,6 +51,7 @@ CHANNEL_CATEGORIES = {
     "2 Hommes en colère": "Cinéma",
     "Le Tropeur": "Cinéma",
     "Durendal1": "Cinéma",
+    "PafLeMeilleur": "Cinéma",
 
     "Science Etonnante": "Sciences",
     "Science4All": "Sciences",
@@ -58,6 +61,7 @@ CHANNEL_CATEGORIES = {
     "EGO": "Narration",
     "Esquive la Boule de Feu": "Narration",
     "The Great Review": "Narration",
+    "ZephRamo": "Narration",
 }
 
 CATEGORY_COLORS = {
