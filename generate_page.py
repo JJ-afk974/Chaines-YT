@@ -7,7 +7,7 @@ import re
 
 
 # ============================================================
-# CHAÎNES YOUTUBE
+# DEFINITION DES CHAÎNES YOUTUBE
 # ============================================================
 
 CHANNELS = {
@@ -35,10 +35,6 @@ CHANNELS = {
     "Monsieur Phi": "UCqA8H22FwgBVcF3GJpp0MQw",
     "Dwarkesh Patel": "UCXl4i9dYBrFOabk0xGmbkRA",
 }
-
-# ============================================================
-# CATÉGORIES ET CODE COULEUR
-# ============================================================
 
 CHANNEL_CATEGORIES = {
     "France Culture": "Culture",
