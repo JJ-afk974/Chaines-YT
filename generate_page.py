@@ -253,7 +253,7 @@ for channel_name, channel_id in CHANNELS.items():
         )
 
         # ----------------------------------------------------
-        # FILTRE : 7 DERNIERS JOURS
+        # FILTRE : 14 DERNIERS JOURS
         # ----------------------------------------------------
 
         if date_video < date_limite:
@@ -416,7 +416,7 @@ if not channels_html:
 
     channels_html = (
         '<div class="empty">'
-        'Aucune vidéo trouvée durant les 7 derniers jours.'
+        'Aucune vidéo trouvée durant les 14 derniers jours.'
         '</div>'
     )
 
